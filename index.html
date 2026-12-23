@@ -7,21 +7,25 @@
 <meta name="theme-color" content="#04030b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><h1>Control de Misión</h1><small>Base de Juliana y Samuel</small></header>
 <main>
  <section id="v-misiones">
-  <div class="filtros"><button data-f="todas" class="on">Todas</button><button data-f="planeta">Planetas</button><button data-f="luna">Luna</button></div>
+  <canvas id="explora" aria-label="Mapa de exploración"></canvas><small>Toca un destino para ver sus misiones.</small>
+  <div class="filtros" id="cats"></div><input id="mbusca" placeholder="Buscar misión, año o destino" style="width:100%;margin-bottom:10px">
   <div id="grid" class="grid"></div>
  </section>
  <section id="v-detalle" hidden>
   <button id="atras">← Misiones</button>
-  <h2 id="dt"></h2><p id="dd"></p>
+  <h2 id="dt"></h2><p id="dres"></p>
   <canvas id="mapa"></canvas>
   <div class="ctl"><button id="play">▶ Reproducir</button><input id="tl" type="range" min="0" max="1000" value="0" aria-label="Línea de tiempo"><small id="fecha"></small></div>
-  <ol id="fases"></ol>
+  <h3>Recreación</h3><canvas id="escena"></canvas><p id="esct" class="tarjeta"></p>
+  <h3>Línea de tiempo</h3><ol id="fases"></ol>
+  <h3>La historia</h3><div id="dd" class="tarjeta"></div><div id="dtec" class="datos"></div>
+  <h3>Imágenes</h3><div id="fotos" class="fotos"></div>
  </section>
  <section id="v-sats" hidden>
   <h2>Satélites sobre la Tierra</h2>
@@ -30,6 +34,13 @@
   <canvas id="tierra"></canvas>
   <div id="info" class="tarjeta">Elige un satélite de la lista o toca un punto del mapa.</div>
   <div id="slista" class="lst"></div>
+ </section>
+ <section id="v-cielo" hidden>
+  <h2>Nuestro cielo</h2>
+  <div class="filtros"><button data-ci="hoy" class="on">Sobre nosotros</button><button data-ci="todo">Todo el cielo</button><button id="ci-mas">＋</button><button id="ci-menos">－</button></div>
+  <canvas id="cielo"></canvas><div id="ci" class="tarjeta">Arrastra, acerca con dos dedos y toca una estrella, un planeta o un objeto del espacio profundo.</div>
+  <div class="ctl"><input id="ci-fecha" type="datetime-local" aria-label="Fecha"><button id="ci-ahora">Ahora</button><button id="ci-primer">💫 Nuestro primer día</button><button id="ci-gps">📍 Mi ubicación</button></div><small id="ci-lugar"></small>
+  <div class="tarjeta"><canvas id="luna"></canvas><div id="lu"></div></div>
  </section>
  <section id="v-hangar" hidden>
   <div id="h-lista"><h2>Hangar</h2><p>Toca una nave para verla en 3D, conocer sus partes y simular su lanzamiento.</p><div id="hg" class="grid"></div><h3>Comparador de tamaños</h3><canvas id="cmp"></canvas></div>
@@ -48,15 +59,18 @@
 </main>
 <nav>
  <button data-v="misiones" class="on">🚀<span>Misiones</span></button>
+ <button data-v="cielo">🌌<span>Cielo</span></button>
  <button data-v="sats">🛰️<span>Satélites</span></button>
  <button data-v="hangar">🛠️<span>Hangar</span></button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
-<script src="misiones.js"></script>
-<script src="naves.js"></script>
-<script src="hangar.js"></script>
-<script src="sim.js"></script>
-<script src="app.js"></script>
+<script>function falta(f){document.body.insertAdjacentHTML("afterbegin",'<div id="err">Falta el archivo '+f+' en GitHub. Súbelo junto a index.html.</div>')}</script>
+<script src="misiones.js?v=4" onerror="falta('misiones.js')"></script>
+<script src="naves.js?v=4" onerror="falta('naves.js')"></script>
+<script src="hangar.js?v=4" onerror="falta('hangar.js')"></script>
+<script src="sim.js?v=4" onerror="falta('sim.js')"></script>
+<script src="cielo.js?v=4" onerror="falta('cielo.js')"></script>
+<script src="app.js?v=4" onerror="falta('app.js')"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
 </html>

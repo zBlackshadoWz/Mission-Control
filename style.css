@@ -13,7 +13,7 @@ canvas{width:100%;display:block;background:#070a1f;border-radius:14px;touch-acti
 .ctl{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap}.ctl input{flex:1;min-width:120px;padding:0}
 ol{list-style:none;padding:0;margin:0}ol li button{width:100%;text-align:left;margin:6px 0;border-left:3px solid #ffffff33}ol li.on button{border-left-color:var(--oro);background:#ffd97d22}ol small{display:block}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a0c20f2;border-top:1px solid #ffffff1a;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:22px;padding:8px}nav span{font-size:12px}nav .on{background:none;color:var(--rosa)}
+nav button{flex:1;min-width:0;border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:22px;padding:8px}nav span{font-size:12px}nav .on{background:none;color:var(--rosa)}
 
 #c3d{height:min(68vh,520px);cursor:grab;touch-action:none;background:radial-gradient(120% 90% at 50% 10%,#1c2556,#05060f)}#sim{height:340px}#orb{height:280px;margin:8px 0}#graf{height:130px;margin:8px 0}#cmp{height:300px}
 .nave canvas{height:170px;background:none}
@@ -22,3 +22,5 @@ nav button{flex:1;border:0;border-radius:0;background:none;display:flex;flex-dir
 textarea{width:100%;font:13px/1.6 ui-monospace,monospace;background:#0a0d22;color:#dfe;border:1px solid #ffffff2a;border-radius:10px;padding:8px;margin-top:8px}#evs{padding-left:18px;font-size:14px}ul#evs{list-style:disc}[hidden]{display:none!important}
 #err{position:fixed;top:0;left:0;right:0;z-index:20;background:#b3264f;color:#fff;padding:8px 12px;font-size:13px}
 label{display:flex;align-items:center;gap:6px;font-size:14px}h3{margin:18px 0 6px}
+#explora{height:170px}#cielo{aspect-ratio:1;touch-action:none}#luna{height:200px;background:none}#escena{height:220px}#mapa{margin-top:8px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.fotos a{color:inherit;text-decoration:none}.fotos img{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block}.fotos small{display:block;font-size:11px}
