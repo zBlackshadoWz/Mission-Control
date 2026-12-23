@@ -1,0 +1,20 @@
+:root{color-scheme:dark;--bg:#04030b;--rosa:#ff8fab;--oro:#ffd97d;--card:#121634}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#f2ecff;font:16px/1.5 system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
+header{padding:14px 16px;border-bottom:1px solid #ffffff1a}h1{margin:0;font-size:22px}small{color:#b9b3d6}
+main{max-width:760px;margin:auto;padding:14px}h2{margin:6px 0}
+button,select,input{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px}
+button{cursor:pointer}button.on{background:var(--rosa);color:#2a1030;border-color:transparent}button:focus-visible{outline:3px solid var(--oro)}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.filtros>*{flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{text-align:left;background:linear-gradient(160deg,#1f2852,#0b0d1f);min-height:130px;display:flex;flex-direction:column;gap:4px}.card small{color:var(--oro)}.card span{font-size:13px;opacity:.8}
+.tarjeta{background:var(--card);border-radius:14px;padding:14px;margin:10px 0}
+canvas{width:100%;display:block;background:#070a1f;border-radius:14px;touch-action:manipulation}
+.ctl{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap}.ctl input{flex:1;min-width:120px;padding:0}
+ol{list-style:none;padding:0;margin:0}ol li button{width:100%;text-align:left;margin:6px 0;border-left:3px solid #ffffff33}ol li.on button{border-left-color:var(--oro);background:#ffd97d22}ol small{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a0c20f2;border-top:1px solid #ffffff1a;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:22px;padding:8px}nav span{font-size:12px}nav .on{background:none;color:var(--rosa)}
+
+#c3d{height:min(70vh,480px);cursor:grab}#sim{height:300px}#tray{height:120px;margin-top:10px}#cmp{height:260px}#tel{font-variant-numeric:tabular-nums;font-size:14px}
+#err{position:fixed;top:0;left:0;right:0;z-index:20;background:#b3264f;color:#fff;padding:8px 12px;font-size:13px}
+label{display:flex;align-items:center;gap:6px;font-size:14px}h3{margin:18px 0 6px}

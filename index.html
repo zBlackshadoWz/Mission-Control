@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Control de Misión</title>
+<meta name="theme-color" content="#04030b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Control de Misión</h1><small>Base de Juliana y Samuel</small></header>
+<main>
+ <section id="v-misiones">
+  <div class="filtros"><button data-f="todas" class="on">Todas</button><button data-f="planeta">Planetas</button><button data-f="luna">Luna</button></div>
+  <div id="grid" class="grid"></div>
+ </section>
+ <section id="v-detalle" hidden>
+  <button id="atras">← Misiones</button>
+  <h2 id="dt"></h2><p id="dd"></p>
+  <canvas id="mapa"></canvas>
+  <div class="ctl"><button id="play">▶ Reproducir</button><input id="tl" type="range" min="0" max="1000" value="0" aria-label="Línea de tiempo"><small id="fecha"></small></div>
+  <ol id="fases"></ol>
+ </section>
+ <section id="v-sats" hidden>
+  <h2>Satélites sobre la Tierra</h2>
+  <div class="filtros"><select id="grupo" aria-label="Grupo"></select><input id="busca" placeholder="Buscar por nombre"></div>
+  <p id="estado"></p>
+  <canvas id="tierra"></canvas>
+  <div id="info" class="tarjeta">Toca un punto del mapa para ver sus datos.</div>
+ </section>
+ <section id="v-hangar" hidden>
+  <div id="h-lista"><h2>Hangar</h2><p>Toca una nave para verla en 3D, conocer sus partes y simular su lanzamiento.</p><div id="hg" class="grid"></div><h3>Comparador de tamaños</h3><canvas id="cmp"></canvas></div>
+  <div id="h-ver" hidden><button id="h-atras">← Hangar</button><h2 id="hn"></h2><canvas id="c3d"></canvas><small>Arrastra para girarla.</small><div id="hp" class="filtros"></div><div id="hi" class="tarjeta"></div><button id="h-sim" class="on">🚀 Simular lanzamiento</button></div>
+  <div id="h-simv" hidden><button id="s-atras">← Nave</button><h2 id="sn"></h2><canvas id="sim"></canvas><div id="tel" class="tarjeta"></div>
+   <div class="ctl"><button id="s-go" class="on">Encender motores</button><label>Empuje <input id="s-thr" type="range" min="0" max="100" value="100"></label></div>
+   <div class="ctl"><label><input id="s-auto" type="checkbox" checked> Piloto automático</label><label>Cabeceo <input id="s-pit" type="range" min="0" max="90" value="90"></label></div>
+   <div class="ctl"><button data-w="1" class="on">x1</button><button data-w="4">x4</button><button data-w="10">x10</button></div><div id="s-msg" class="tarjeta"></div><canvas id="tray"></canvas></div>
+ </section>
+</main>
+<nav>
+ <button data-v="misiones" class="on">🚀<span>Misiones</span></button>
+ <button data-v="sats">🛰️<span>Satélites</span></button>
+ <button data-v="hangar">🛠️<span>Hangar</span></button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script src="misiones.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="hangar.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
