@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#04030b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header><h1>Control de Misión</h1><small>Base de Juliana y Samuel</small></header>
 <main>
  <section id="v-misiones">
-  <canvas id="explora" aria-label="Mapa de exploración"></canvas><small>Toca un destino para ver sus misiones.</small>
+  <canvas id="explora" hidden></canvas><div id="explora3" class="v3" aria-label="Mapa de exploración en 3D"></div><small>Toca un destino para ver sus misiones.</small>
   <div class="filtros" id="cats"></div><input id="mbusca" placeholder="Buscar misión, año o destino" style="width:100%;margin-bottom:10px">
   <div id="grid" class="grid"></div>
  </section>
@@ -29,11 +29,10 @@
  </section>
  <section id="v-sats" hidden>
   <h2>Satélites sobre la Tierra</h2>
-  <div class="filtros"><select id="grupo" aria-label="Grupo"></select><input id="busca" placeholder="Buscar por nombre"></div>
-  <p id="estado"></p>
-  <canvas id="tierra"></canvas>
-  <div id="info" class="tarjeta">Elige un satélite de la lista o toca un punto del mapa.</div>
-  <div id="slista" class="lst"></div>
+  <select id="grupo" hidden></select><p id="estado"></p><div id="s3cats" class="filtros"></div>
+  <div id="tierra3" class="v3 alto"></div><small>Gira con un dedo, acerca con dos y toca un punto. Alturas a escala: aleja para ver GPS y geoestacionarios.</small>
+  <div id="info" class="tarjeta">Toca un satélite o elígelo en la lista.</div>
+  <input id="busca" placeholder="Buscar por nombre" style="width:100%"><div id="slista" class="lst"></div>
  </section>
  <section id="v-mundos" hidden>
   <h2>Sistema solar en 3D</h2><div id="mundos-n" class="filtros"></div><div id="mundo3" class="v3"></div>
@@ -41,12 +40,12 @@
   <div id="mu-sat" class="filtros"></div><div id="mu-info" class="tarjeta"></div>
  </section>
  <section id="v-lab" hidden>
-  <h2>Laboratorio</h2><div class="filtros"><button data-lab="aluniza">🌕 Aluniza</button><button data-lab="canon">🎯 Cañón orbital</button><button data-lab="salto">🦘 Saltos</button><button data-lab="quiz">❓ Reto</button></div><div id="lab-z"></div>
+  <h2>Laboratorio</h2><div class="filtros"><button data-lab="aluniza">🌕 Aluniza</button><button data-lab="canon">🎯 Cañón orbital</button><button data-lab="salto">🦘 Saltos</button><button data-lab="quiz">❓ Reto</button><button data-lab="orbitas">🛰️ Órbitas</button><button data-lab="fases">🌓 Fases</button><button data-lab="estaciones">🌍 Estaciones</button><button data-lab="cohete">🚀 Ecuación del cohete</button><button data-lab="peso">⚖️ Otros mundos</button></div><div id="lab-z"></div>
  </section>
  <section id="v-cielo" hidden>
   <h2>Nuestro cielo</h2>
-  <div class="filtros"><button data-ci="hoy" class="on">Sobre nosotros</button><button data-ci="todo">Todo el cielo</button><button id="ci-mas">＋</button><button id="ci-menos">－</button></div>
-  <canvas id="cielo"></canvas><div id="ci" class="tarjeta">Arrastra, acerca con dos dedos y toca una estrella, un planeta o un objeto del espacio profundo.</div>
+  <div class="filtros"><button data-ci="hoy" class="on">Nuestro horizonte</button><button data-ci="todo">Todo el cielo</button><button data-ci="uni">Universo observable</button><button id="ci-mas">＋</button><button id="ci-menos">－</button></div>
+  <canvas id="cielo"></canvas><div id="uni3" class="v3 alto" hidden></div><div id="ci" class="tarjeta">Arrastra para mirar alrededor, acerca con dos dedos y toca una estrella, un planeta o un objeto del espacio profundo.</div>
   <div class="ctl"><input id="ci-fecha" type="datetime-local" aria-label="Fecha"><button id="ci-ahora">Ahora</button><button id="ci-primer">💫 Nuestro primer día</button><button id="ci-gps">📍 Mi ubicación</button></div><small id="ci-lugar"></small>
   <div class="tarjeta"><canvas id="luna"></canvas><div id="lu"></div></div>
  </section>
@@ -75,18 +74,22 @@
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
 <script>function falta(f){document.body.insertAdjacentHTML("afterbegin",'<div id="err">Falta el archivo '+f+' en GitHub. Súbelo junto a index.html.</div>')}</script>
-<script src="misiones.js?v=6" onerror="falta('misiones.js')"></script>
-<script src="naves.js?v=6" onerror="falta('naves.js')"></script>
-<script src="modelos.js?v=6" onerror="falta('modelos.js')"></script>
-<script src="hangar.js?v=6" onerror="falta('hangar.js')"></script>
-<script src="sim.js?v=6" onerror="falta('sim.js')"></script>
-<script src="cielo.js?v=6" onerror="falta('cielo.js')"></script>
-<script src="gl.js?v=6" onerror="falta('gl.js')"></script>
-<script src="tray.js?v=6" onerror="falta('tray.js')"></script>
-<script src="escenas.js?v=6" onerror="falta('escenas.js')"></script>
-<script src="vistas.js?v=6" onerror="falta('vistas.js')"></script>
-<script src="lab.js?v=6" onerror="falta('lab.js')"></script>
-<script src="app.js?v=6" onerror="falta('app.js')"></script>
+<script src="misiones.js?v=7" onerror="falta('misiones.js')"></script>
+<script src="naves.js?v=7" onerror="falta('naves.js')"></script>
+<script src="modelos.js?v=7" onerror="falta('modelos.js')"></script>
+<script src="hangar.js?v=7" onerror="falta('hangar.js')"></script>
+<script src="sim.js?v=7" onerror="falta('sim.js')"></script>
+<script src="cielo.js?v=7" onerror="falta('cielo.js')"></script>
+<script src="gl.js?v=7" onerror="falta('gl.js')"></script>
+<script src="tray.js?v=7" onerror="falta('tray.js')"></script>
+<script src="escenas.js?v=7" onerror="falta('escenas.js')"></script>
+<script src="vistas.js?v=7" onerror="falta('vistas.js')"></script>
+<script src="lab.js?v=7" onerror="falta('lab.js')"></script>
+<script src="app.js?v=7" onerror="falta('app.js')"></script>
+<script src="sats3d.js?v=7" onerror="falta('sats3d.js')"></script>
+<script src="mapas3d.js?v=7" onerror="falta('mapas3d.js')"></script>
+<script src="cielo3d.js?v=7" onerror="falta('cielo3d.js')"></script>
+<script src="lab2.js?v=7" onerror="falta('lab2.js')"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
 </html>
