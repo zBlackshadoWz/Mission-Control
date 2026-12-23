@@ -15,6 +15,10 @@ ol{list-style:none;padding:0;margin:0}ol li button{width:100%;text-align:left;ma
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a0c20f2;border-top:1px solid #ffffff1a;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:22px;padding:8px}nav span{font-size:12px}nav .on{background:none;color:var(--rosa)}
 
-#c3d{height:min(70vh,480px);cursor:grab}#sim{height:300px}#tray{height:120px;margin-top:10px}#cmp{height:260px}#tel{font-variant-numeric:tabular-nums;font-size:14px}
+#c3d{height:min(68vh,520px);cursor:grab;touch-action:none;background:radial-gradient(120% 90% at 50% 10%,#1c2556,#05060f)}#sim{height:340px}#orb{height:280px;margin:8px 0}#graf{height:130px;margin:8px 0}#cmp{height:300px}
+.nave canvas{height:170px;background:none}
+.datos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:8px 0;font-variant-numeric:tabular-nums}.datos div{background:#ffffff0d;border-radius:10px;padding:6px 10px}.datos small{display:block;font-size:11px;line-height:1.3}.datos .bien b{color:#8fe39b}.datos .mal b{color:#ff8fab}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:320px;overflow:auto;margin:10px 0}.lst button{text-align:left;font-size:13px;padding:6px 10px;overflow:hidden}.lst small{display:block}
+textarea{width:100%;font:13px/1.6 ui-monospace,monospace;background:#0a0d22;color:#dfe;border:1px solid #ffffff2a;border-radius:10px;padding:8px;margin-top:8px}#evs{padding-left:18px;font-size:14px}ul#evs{list-style:disc}[hidden]{display:none!important}
 #err{position:fixed;top:0;left:0;right:0;z-index:20;background:#b3264f;color:#fff;padding:8px 12px;font-size:13px}
 label{display:flex;align-items:center;gap:6px;font-size:14px}h3{margin:18px 0 6px}

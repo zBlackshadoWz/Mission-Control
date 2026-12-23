@@ -59,13 +59,14 @@ function topo(t){const[sx,sy]=t.transform.scale,[tx,ty]=t.transform.translate,ar
  for(const g of gs)for(const p of g.type=='Polygon'?[g.arcs]:g.arcs)for(const r of p)out.push(anillo(r));return out}
 function tamT(){const d=Math.min(2,devicePixelRatio||1);TW=tierra.clientWidth;TH=TW/2;tierra.width=TW*d;tierra.height=TH*d;tierra.style.height=TH+'px';tc.setTransform(d,0,0,d,0,0);pinta()}
 const xy=(lat,lon)=>[(lon+180)/360*TW,(90-lat)/180*TH];
-async function carga(g){$('#estado').textContent='Cargando satélites…';sel=null;sats=[];
+async function carga(g){$('#estado').textContent='Cargando satélites…';sel=null;sats=[];$('#slista').innerHTML='';
  try{const k='tle_'+g;let txt,c=null;try{c=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
   if(c&&Date.now()-c.t<72e5)txt=c.x;else{try{const ab=new AbortController(),to=setTimeout(()=>ab.abort(),9000);txt=await(await fetch(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${g}&FORMAT=tle`,{signal:ab.signal})).text();clearTimeout(to);try{localStorage.setItem(k,JSON.stringify({t:Date.now(),x:txt}))}catch(e){}}catch(e){if(c)txt=c.x;else throw e}}
   const L=txt.trim().split(/\r?\n/);for(let i=0;i+2<L.length;i+=3)sats.push({n:L[i].trim(),r:satellite.twoline2satrec(L[i+1],L[i+2])});
   if(!sats.length)throw 0;if(sats.length>900){const p=Math.ceil(sats.length/900);sats=sats.filter((_,i)=>i%p==0)}
   $('#estado').textContent=sats.length+' satélites en vivo.'}catch(e){$('#estado').textContent='No se pudo cargar. Se necesita internet y que Celestrak responda.'}
- mueve()}
+ mueve();slista()}
+function slista(){const q=$('#busca').value.toLowerCase();$('#slista').innerHTML=sats.map((s,i)=>[s,i]).filter(([s])=>s.ok&&(!q||s.n.toLowerCase().includes(q))).slice(0,120).map(([s,i])=>`<button data-n="${i}" class="${s==sel?'on':''}">${s.n.replace(/</g,'&lt;')}<small>${s.alt.toFixed(0)} km de altura</small></button>`).join('')}
 function mueve(){const ahora=new Date(),gm=satellite.gstime(ahora);for(const s of sats){const pv=satellite.propagate(s.r,ahora);if(!pv.position){s.ok=0;continue}const gd=satellite.eciToGeodetic(pv.position,gm);s.ok=1;s.lat=satellite.degreesLat(gd.latitude);s.lon=satellite.degreesLong(gd.longitude);s.alt=gd.height;s.v=Math.hypot(pv.velocity.x,pv.velocity.y,pv.velocity.z)}pinta()}
 function pinta(){if(!tc)return;tc.fillStyle='#070d26';tc.fillRect(0,0,TW,TH);tc.strokeStyle='#ffffff14';for(let a=-150;a<=180;a+=30){const[x]=xy(0,a);tc.beginPath();tc.moveTo(x,0);tc.lineTo(x,TH);tc.stroke()}for(let a=-60;a<=90;a+=30){const[,y]=xy(a,0);tc.beginPath();tc.moveTo(0,y);tc.lineTo(TW,y);tc.stroke()}
  if(land){tc.fillStyle='#1b3a55';for(const r of land){tc.beginPath();r.forEach(([lo,la],i)=>tc[i?'lineTo':'moveTo'](...xy(la,lo)));tc.fill()}}
@@ -76,7 +77,7 @@ function pinta(){if(!tc)return;tc.fillStyle='#070d26';tc.fillRect(0,0,TW,TH);tc.
   $('#info').innerHTML=`<b>${sel.n}</b><br>Altura: ${sel.alt.toFixed(0)} km · Velocidad: ${sel.v.toFixed(2)} km/s<br>Ahora sobre lat ${sel.lat.toFixed(1)}°, lon ${sel.lon.toFixed(1)}°<br><small>La línea amarilla es su recorrido de los próximos 95 minutos.</small>`}}
 function iniSats(){sats_on=true;if(!iniciado){iniciado=1;tierra=$('#tierra');tc=tierra.getContext('2d');tamT();
   fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json').then(r=>r.json()).then(t=>{land=topo(t);pinta()}).catch(()=>0);
-  gsel.onchange=()=>carga(gsel.value);$('#busca').oninput=pinta;
-  tierra.onclick=e=>{const r=tierra.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let b=null,d=18;for(const s of sats){if(!s.ok)continue;const[x,y]=xy(s.lat,s.lon),k=Math.hypot(x-mx,y-my);if(k<d){d=k;b=s}}sel=b;pinta()};
+  gsel.onchange=()=>carga(gsel.value);$('#busca').oninput=()=>{slista();pinta()};$('#slista').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=sats[+b.dataset.n];$$('#slista button').forEach(x=>x.classList.toggle('on',x==b));pinta();tierra.scrollIntoView({behavior:'smooth',block:'start'})};
+  tierra.onclick=e=>{const r=tierra.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let b=null,d=18;for(const s of sats){if(!s.ok)continue;const[x,y]=xy(s.lat,s.lon),k=Math.hypot(x-mx,y-my);if(k<d){d=k;b=s}}sel=b;pinta();slista()};
   tick=setInterval(()=>{if(sats_on)mueve()},1500);carga('stations')}tamT()}
 lista();

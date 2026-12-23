@@ -1,5 +1,5 @@
 // Red primero: cada vez que subes cambios, se ven. Sin internet, usa la copia guardada.
-const V='v2';
+const V='v3';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;
