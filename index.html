@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#04030b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header><h1>Control de Misión</h1><small>Base de Juliana y Samuel</small></header>
@@ -39,6 +39,18 @@
   <small>Gira con un dedo, acerca con dos. Toca un satélite o una luna. Tamaños y distancias comprimidos.</small>
   <div id="mu-sat" class="filtros"></div><div id="mu-info" class="tarjeta"></div>
  </section>
+ <section id="v-carta" hidden><h2>Una carta para ti</h2><div id="carta-z"></div></section>
+ <section id="v-vuelo" hidden>
+  <h2>Vuelo libre</h2>
+  <div class="ctl"><label>Nave <select id="vl-nave"></select></label></div>
+  <div class="ctl"><label>Desde <select id="vl-de"></select></label><label>Hasta <select id="vl-a"></select></label></div>
+  <div id="vuelo3" class="v3 alto"></div>
+  <div class="ctl"><button id="vl-go" class="on">🚀 Despegar</button><button id="vl-re">↺</button><button data-vw="0.3">Lento</button><button data-vw="1" class="on">Normal</button><button data-vw="4">Rápido</button></div>
+  <div class="ctl"><label>Control <select id="vl-modo"><option value="auto">Piloto automático</option><option value="man">Manual</option></select></label></div>
+  <div class="ctl mandos" id="vl-man" hidden><button data-k="izq">⟲</button><button data-k="mas">▲ Acelerar</button><button data-k="menos">▼ Frenar</button><button data-k="der">⟳</button></div>
+  <p id="vl-msg" class="tarjeta"></p><div id="vl-tel" class="datos"></div>
+  <small>Motores imaginarios con combustible infinito. Las posiciones de los planetas son aproximadas a la fecha de hoy.</small>
+ </section>
  <section id="v-lab" hidden>
   <h2>Laboratorio</h2><div class="filtros"><button data-lab="aluniza">🌕 Aluniza</button><button data-lab="canon">🎯 Cañón orbital</button><button data-lab="salto">🦘 Saltos</button><button data-lab="quiz">❓ Reto</button><button data-lab="orbitas">🛰️ Órbitas</button><button data-lab="fases">🌓 Fases</button><button data-lab="estaciones">🌍 Estaciones</button><button data-lab="cohete">🚀 Ecuación del cohete</button><button data-lab="peso">⚖️ Otros mundos</button></div><div id="lab-z"></div>
  </section>
@@ -48,13 +60,14 @@
   <canvas id="cielo"></canvas><div id="uni3" class="v3 alto" hidden></div><div id="ci" class="tarjeta">Arrastra para mirar alrededor, acerca con dos dedos y toca una estrella, un planeta o un objeto del espacio profundo.</div>
   <div class="ctl"><input id="ci-fecha" type="datetime-local" aria-label="Fecha"><button id="ci-ahora">Ahora</button><button id="ci-primer">💫 Nuestro primer día</button><button id="ci-gps">📍 Mi ubicación</button></div><small id="ci-lugar"></small>
   <div class="tarjeta"><canvas id="luna"></canvas><div id="lu"></div></div>
+  <h3>Calendario lunar</h3><div id="cal" class="tarjeta"></div>
  </section>
  <section id="v-hangar" hidden>
   <div id="h-lista"><h2>Hangar</h2><p>Toca una nave para verla en 3D, conocer sus partes y simular su lanzamiento.</p><div id="hg" class="grid"></div><h3>Comparador de tamaños</h3><canvas id="cmp"></canvas></div>
   <div id="h-ver" hidden><button id="h-atras">← Hangar</button><h2 id="hn"></h2><canvas id="c3d"></canvas><small>Arrastra para girarla.</small><div id="hp" class="filtros"></div><div id="hi" class="tarjeta"></div><button id="h-sim" class="on">🚀 Simular lanzamiento</button></div>
   <div id="h-simv" hidden><button id="s-atras">← Nave</button><h2 id="sn"></h2><canvas id="sim"></canvas>
    <div class="ctl"><button id="s-go" class="on"></button><button data-w="1">x1</button><button data-w="4">x4</button><button data-w="10">x10</button></div>
-   <div class="tarjeta"><label><input id="s-son" type="checkbox" checked> Sonido</label><label>Control <select id="s-modo"><option value="auto">Automático</option><option value="prog">Mi programa</option><option value="man">Manual</option></select></label><small id="s-ayuda"></small>
+   <div class="tarjeta"><label><input id="s-son" type="checkbox" checked> Sonido</label><label><input id="s-inf" type="checkbox" checked> Combustible extra (la última etapa no se agota)</label><label>Control <select id="s-modo"><option value="auto">Automático</option><option value="prog">Mi programa</option><option value="man">Manual</option></select></label><small id="s-ayuda"></small>
     <div class="ctl"><label>Empuje <input id="s-thr" type="range" min="0" max="100" value="100"></label></div><div class="ctl"><label>Inclinación manual <input id="s-pit" type="range" min="0" max="90" value="0"></label></div></div>
    <div id="s-msg" class="tarjeta"></div><div id="didac" class="tarjeta"></div>
    <h3>Su órbita</h3><p id="semaforo"></p><div id="orbd" class="datos"></div><canvas id="orb"></canvas>
@@ -65,31 +78,37 @@
  </section>
 </main>
 <nav>
+ <button data-v="carta">💌<span>Carta</span></button>
  <button data-v="misiones" class="on">🚀<span>Misiones</span></button>
  <button data-v="mundos">🪐<span>Mundos</span></button>
  <button data-v="lab">🧪<span>Lab</span></button>
  <button data-v="cielo">🌌<span>Cielo</span></button>
  <button data-v="sats">🛰️<span>Satélites</span></button>
+ <button data-v="vuelo">🛸<span>Vuelo</span></button>
  <button data-v="hangar">🛠️<span>Hangar</span></button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
 <script>function falta(f){document.body.insertAdjacentHTML("afterbegin",'<div id="err">Falta el archivo '+f+' en GitHub. Súbelo junto a index.html.</div>')}</script>
-<script src="misiones.js?v=7" onerror="falta('misiones.js')"></script>
-<script src="naves.js?v=7" onerror="falta('naves.js')"></script>
-<script src="modelos.js?v=7" onerror="falta('modelos.js')"></script>
-<script src="hangar.js?v=7" onerror="falta('hangar.js')"></script>
-<script src="sim.js?v=7" onerror="falta('sim.js')"></script>
-<script src="cielo.js?v=7" onerror="falta('cielo.js')"></script>
-<script src="gl.js?v=7" onerror="falta('gl.js')"></script>
-<script src="tray.js?v=7" onerror="falta('tray.js')"></script>
-<script src="escenas.js?v=7" onerror="falta('escenas.js')"></script>
-<script src="vistas.js?v=7" onerror="falta('vistas.js')"></script>
-<script src="lab.js?v=7" onerror="falta('lab.js')"></script>
-<script src="app.js?v=7" onerror="falta('app.js')"></script>
-<script src="sats3d.js?v=7" onerror="falta('sats3d.js')"></script>
-<script src="mapas3d.js?v=7" onerror="falta('mapas3d.js')"></script>
-<script src="cielo3d.js?v=7" onerror="falta('cielo3d.js')"></script>
-<script src="lab2.js?v=7" onerror="falta('lab2.js')"></script>
+<script src="misiones.js?v=8" onerror="falta('misiones.js')"></script>
+<script src="naves.js?v=8" onerror="falta('naves.js')"></script>
+<script src="modelos.js?v=8" onerror="falta('modelos.js')"></script>
+<script src="hangar.js?v=8" onerror="falta('hangar.js')"></script>
+<script src="sim.js?v=8" onerror="falta('sim.js')"></script>
+<script src="cielo.js?v=8" onerror="falta('cielo.js')"></script>
+<script src="gl.js?v=8" onerror="falta('gl.js')"></script>
+<script src="tray.js?v=8" onerror="falta('tray.js')"></script>
+<script src="escenas.js?v=8" onerror="falta('escenas.js')"></script>
+<script src="vistas.js?v=8" onerror="falta('vistas.js')"></script>
+<script src="lab.js?v=8" onerror="falta('lab.js')"></script>
+<script src="app.js?v=8" onerror="falta('app.js')"></script>
+<script src="sats3d.js?v=8" onerror="falta('sats3d.js')"></script>
+<script src="mapas3d.js?v=8" onerror="falta('mapas3d.js')"></script>
+<script src="cielo3d.js?v=8" onerror="falta('cielo3d.js')"></script>
+<script src="lab2.js?v=8" onerror="falta('lab2.js')"></script>
+<script src="carta.js?v=9" onerror="falta('carta.js')"></script>
+<script src="mundos2.js?v=8" onerror="falta('mundos2.js')"></script>
+<script src="calendario.js?v=8" onerror="falta('calendario.js')"></script>
+<script src="vuelo.js?v=8" onerror="falta('vuelo.js')"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
 </html>

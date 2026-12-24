@@ -2,9 +2,9 @@
 const COHETES=[
 {id:'saturno5',n:'Saturno V',pais:'EE. UU.',año:'1967',alt:110.6,diam:10.1,masa:'2.970 t',emp:'34,5 MN',txt:'Llevó a 24 personas hacia la Luna. Voló 13 veces entre 1967 y 1973.',sim:'saturno5',
  p:[['Primera etapa S-IC','Cinco motores F-1. Empuja los primeros dos minutos y medio.'],['Segunda etapa S-II','Cinco motores J-2 de hidrógeno y oxígeno.'],['Tercera etapa S-IVB','Pone la nave en órbita y luego la envía a la Luna.'],['Nave Apolo','Módulo de mando y de servicio, más la torre de escape.']]},
-{id:'sls',n:'SLS (Artemis)',pais:'EE. UU.',año:'2022',alt:98,diam:8.4,masa:'2.600 t',emp:'39 MN',txt:'El cohete de Artemis. Su etapa central naranja lleva cuatro motores RS-25, herederos del transbordador.',
+{id:'sls',n:'SLS (Artemis)',pais:'EE. UU.',año:'2022',alt:98,diam:8.4,masa:'2.600 t',emp:'39 MN',sim:'sls',txt:'El cohete de Artemis. Su etapa central naranja lleva cuatro motores RS-25, herederos del transbordador.',
  p:[['Etapa central','Tanque naranja de hidrógeno y oxígeno líquidos.'],['Propulsores laterales','Dos cohetes de combustible sólido, los más grandes jamás volados.'],['Etapa superior','Da el impulso final hacia la Luna.'],['Nave Orión','Transporta a la tripulación.']]},
-{id:'shuttle',n:'Transbordador (STS)',pais:'EE. UU.',año:'1981',alt:56,diam:8.4,masa:'2.030 t',emp:'30 MN',txt:'135 vuelos entre 1981 y 2011, con cinco orbitadores: Columbia, Challenger, Discovery, Atlantis y Endeavour.',
+{id:'shuttle',n:'Transbordador (STS)',pais:'EE. UU.',año:'1981',alt:56,diam:8.4,masa:'2.030 t',emp:'30 MN',sim:'shuttle',txt:'135 vuelos entre 1981 y 2011, con cinco orbitadores: Columbia, Challenger, Discovery, Atlantis y Endeavour.',
  p:[['Tanque externo','Es lo único que no se reutilizaba.'],['Propulsores de combustible sólido','Se recuperaban del mar.'],['Orbitador','Despega como cohete y aterriza como avión.']]},
 {id:'falcon9',n:'Falcon 9',pais:'EE. UU. (SpaceX)',año:'2010',alt:70,diam:3.7,masa:'549 t',emp:'7,6 MN',txt:'Su primera etapa aterriza y se vuelve a usar. El primer aterrizaje exitoso fue en 2015.',sim:'falcon9',
  p:[['Primera etapa','Nueve motores Merlin. Regresa a aterrizar.'],['Segunda etapa','Un motor Merlin de vacío; la que llega a órbita.'],['Cofia','Protege la carga durante el ascenso.']]},
@@ -14,7 +14,7 @@ const COHETES=[
  p:[['Super Heavy','El propulsor: 33 motores y brazos que lo atrapan.'],['Starship (nave)','Acero inoxidable, escudo térmico y aletas para reentrar.']]},
 {id:'newglenn',n:'New Glenn',pais:'EE. UU. (Blue Origin)',año:'2025',sim:'newglenn',alt:98,diam:7,masa:'—',emp:'17,1 MN',txt:'De Blue Origin, la empresa de Jeff Bezos. Lleva el nombre de John Glenn y su primera etapa, con siete motores BE-4, es reutilizable. Debutó en enero de 2025.',
  p:[['Primera etapa','Siete motores BE-4. Aterriza en una barcaza.'],['Segunda etapa','Dos motores BE-3U.'],['Cofia de 7 m','Una de las más anchas del mundo.']]},
-{id:'soyuz',n:'Soyuz',pais:'URSS / Rusia',año:'1966',alt:46.3,diam:10.3,masa:'≈310 t',emp:'4,1 MN',txt:'Descendiente del cohete R-7 que lanzó el Sputnik y a Gagarin. Es la familia de cohetes más lanzada de la historia.',
+{id:'soyuz',n:'Soyuz',pais:'URSS / Rusia',año:'1966',alt:46.3,diam:10.3,masa:'≈310 t',emp:'4,1 MN',sim:'soyuz',txt:'Descendiente del cohete R-7 que lanzó el Sputnik y a Gagarin. Es la familia de cohetes más lanzada de la historia.',
  p:[['Propulsores laterales','Cuatro, que se sueltan a los dos minutos.'],['Etapa central','Segunda etapa.'],['Tercera etapa','Termina de poner la carga en órbita.'],['Carga y cofia','Aquí va la nave Soyuz.']]}];
 // ----- Visor 3D -----
 let cohete,rotY=.5,zoom=1,arr=null,hOn=false,parteSel=-1;
