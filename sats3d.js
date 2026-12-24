@@ -1,6 +1,6 @@
 // ===== Satélites en 3D: datos de Celestrak (o una simulación si no responden) =====
 const S3C=[['Starlink',[.45,.85,1,.95],'#73d9ff'],['OneWeb',[.75,.6,1,1],'#bf99ff'],['Navegación',[1,.85,.35,1],'#ffd959'],['Geoestacionarios',[1,.55,.3,1],'#ff8c4d'],['Estaciones',[1,.3,.45,1],'#ff4d73'],['Otros',[.8,.85,.9,.75],'#ccd9e6']];
-const S3={L:[],real:false,msg:'',i:0,cargado:0,ver:S3C.map(()=>true),sel:null,noche:true};
+const S3={L:[],real:false,msg:'',i:0,cargado:0,ver:S3C.map(()=>true),sel:null,noche:false};
 let v3s,s3ini=0;
 const geo3=(lat,lon,r)=>{const a=lat*rad,o=lon*rad;return[r*Math.cos(a)*Math.cos(o),r*Math.sin(a),-r*Math.cos(a)*Math.sin(o)]};
 const s3cat=(n,rev)=>/STARLINK/.test(n)?0:/ONEWEB/.test(n)?1:/NAVSTAR|GPS |GALILEO|GSAT0|GLONASS|COSMOS 2[45]\d\d|BEIDOU/.test(n)?2:/^ISS \(|TIANGONG|^CSS \(/.test(n)?4:rev>.99&&rev<1.01?3:5;
