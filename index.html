@@ -52,7 +52,7 @@
   <small>Motores imaginarios con combustible infinito. Las posiciones de los planetas son aproximadas a la fecha de hoy.</small>
  </section>
  <section id="v-lab" hidden>
-  <h2>Laboratorio</h2><div class="filtros"><button data-lab="aluniza">🌕 Aluniza</button><button data-lab="canon">🎯 Cañón orbital</button><button data-lab="salto">🦘 Saltos</button><button data-lab="quiz">❓ Reto</button><button data-lab="orbitas">🛰️ Órbitas</button><button data-lab="fases">🌓 Fases</button><button data-lab="estaciones">🌍 Estaciones</button><button data-lab="cohete">🚀 Ecuación del cohete</button><button data-lab="peso">⚖️ Otros mundos</button></div><div id="lab-z"></div>
+  <h2>Laboratorio</h2><div class="filtros"><button data-lab="aluniza">🌕 Aluniza</button><button data-lab="canon">🎯 Cañón orbital</button><button data-lab="salto">🦘 Saltos</button><button data-lab="quiz">❓ Reto</button><button data-lab="orbitas">🛰️ Órbitas</button><button data-lab="fases">🌓 Fases</button><button data-lab="estaciones">🌍 Estaciones</button><button data-lab="cohete">🚀 Ecuación del cohete</button><button data-lab="peso">⚖️ Otros mundos</button><button data-lab="acople">🔗 Acople</button><button data-lab="ventana">🔴 Viaje a Marte</button><button data-lab="honda">🪃 Honda gravitacional</button><button data-lab="reentrada">☄️ Reentrada</button><button data-lab="mensaje">📡 Mensaje</button></div><div id="lab-z"></div>
  </section>
  <section id="v-cielo" hidden>
   <h2>Nuestro cielo</h2>
@@ -67,7 +67,7 @@
   <div id="h-ver" hidden><button id="h-atras">← Hangar</button><h2 id="hn"></h2><canvas id="c3d"></canvas><small>Arrastra para girarla.</small><div id="hp" class="filtros"></div><div id="hi" class="tarjeta"></div><button id="h-sim" class="on">🚀 Simular lanzamiento</button></div>
   <div id="h-simv" hidden><button id="s-atras">← Nave</button><h2 id="sn"></h2><canvas id="sim"></canvas>
    <div class="ctl"><button id="s-go" class="on"></button><button data-w="1">x1</button><button data-w="4">x4</button><button data-w="10">x10</button></div>
-   <div class="tarjeta"><label><input id="s-son" type="checkbox" checked> Sonido</label><label><input id="s-inf" type="checkbox" checked> Combustible extra (la última etapa no se agota)</label><label>Control <select id="s-modo"><option value="auto">Automático</option><option value="prog">Mi programa</option><option value="man">Manual</option></select></label><small id="s-ayuda"></small>
+   <div class="tarjeta"><div class="ctl"><label>Sitio de lanzamiento <select id="s-sitio"></select></label></div><label><input id="s-falla" type="checkbox"> Imprevistos (puede fallar un motor)</label><label><input id="s-son" type="checkbox" checked> Sonido</label><label><input id="s-inf" type="checkbox" checked> Combustible extra (la última etapa no se agota)</label><label>Control <select id="s-modo"><option value="auto">Automático</option><option value="prog">Mi programa</option><option value="man">Manual</option></select></label><small id="s-ayuda"></small>
     <div class="ctl"><label>Empuje <input id="s-thr" type="range" min="0" max="100" value="100"></label></div><div class="ctl"><label>Inclinación manual <input id="s-pit" type="range" min="0" max="90" value="0"></label></div></div>
    <div id="s-msg" class="tarjeta"></div><div id="didac" class="tarjeta"></div>
    <h3>Su órbita</h3><p id="semaforo"></p><div id="orbd" class="datos"></div><canvas id="orb"></canvas>
@@ -93,7 +93,7 @@
 <script src="naves.js?v=8" onerror="falta('naves.js')"></script>
 <script src="modelos.js?v=8" onerror="falta('modelos.js')"></script>
 <script src="hangar.js?v=8" onerror="falta('hangar.js')"></script>
-<script src="sim.js?v=8" onerror="falta('sim.js')"></script>
+<script src="sim.js?v=12" onerror="falta('sim.js')"></script>
 <script src="cielo.js?v=8" onerror="falta('cielo.js')"></script>
 <script src="gl.js?v=8" onerror="falta('gl.js')"></script>
 <script src="tray.js?v=8" onerror="falta('tray.js')"></script>
@@ -104,7 +104,8 @@
 <script src="sats3d.js?v=10" onerror="falta('sats3d.js')"></script>
 <script src="mapas3d.js?v=8" onerror="falta('mapas3d.js')"></script>
 <script src="cielo3d.js?v=8" onerror="falta('cielo3d.js')"></script>
-<script src="lab2.js?v=8" onerror="falta('lab2.js')"></script>
+<script src="lab2.js?v=12" onerror="falta('lab2.js')"></script>
+<script src="lab3.js?v=12" onerror="falta('lab3.js')"></script>
 <script src="carta.js?v=8" onerror="falta('carta.js')"></script>
 <script src="mundos2.js?v=8" onerror="falta('mundos2.js')"></script>
 <script src="calendario.js?v=8" onerror="falta('calendario.js')"></script>
